@@ -1,0 +1,11 @@
+# Especificación anterior al cálculo final
+
+Se evalúa una única candidata de Mom sobre enero de 2001 a agosto de 2026. Se conserva el resultado cualquiera que sea su signo. La hipótesis es que la dispersión sectorial ayuda a reducir el riesgo adicional a la volatilidad de Mom. Se conocen resultados históricos de otros modelos en ese tramo, por lo que esta ejecución documenta un contraste temporal condicionado.
+
+Se mantiene la validación expansiva por bloques de desarrollo. Los orígenes son enero de 2001, 2006, 2011, 2016 y 2021. La última ventana continúa hasta agosto de 2026. Cada mediana utiliza el histórico desde julio de 1963 hasta dos meses antes del origen, dejando el mes intermedio libre. Las medianas se mantienen durante el bloque. Las señales se actualizan mensualmente.
+
+Referencia principal: exposición entre cero y uno igual al mínimo entre uno y la mediana histórica de volatilidad dividida por la volatilidad de Mom. Se usa la desviación típica móvil de 252 sesiones (mínimo 126) al cierre de mes, retrasada dos meses. Candidata: multiplicar esa exposición por el mínimo entre uno y la mediana de dispersión dividida por la dispersión disponible. Dispersión: desviación típica transversal de retornos ponderados por capitalización de las 49 industrias de French, códigos ausentes excluidos y mínimo 40 sectores, media de los tres meses anteriores. La segunda referencia es Mom constante.
+
+Resultado principal: diferencia de Sharpe anualizado neto entre candidata y referencia principal, en idénticos meses y con coste de 0,1 % por unidad de cambio absoluto de posición. Igual que en desarrollo, se omite el coste inicial, y se conserva el cambio efectivo entre bloques. Se informa la rentabilidad media anualizada aritméticamente, la caída máxima, la exposición y el resultado por bloque. Se cuantifica la incertidumbre con 4.000 remuestreos circulares pareados de 12 meses, semilla 20261120, y se muestran sensibilidades a costes de 0 y 0,2 % y longitudes de 6 y 24 meses. Los intervalos no ajustan por selección previa. El umbral natural de la diferencia es cero. Un intervalo que incluya cero indica incertidumbre sobre la ventaja.
+
+HML se cierra con las evaluaciones de precios previamente documentadas. No se seleccionan otras reglas de HML o Mom en función del resultado de esta ejecución.
